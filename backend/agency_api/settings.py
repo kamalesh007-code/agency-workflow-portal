@@ -11,15 +11,16 @@ ALLOWED_HOSTS = ["*"]  # Replace with your exact Render domain later
 CORS_ALLOW_ALL_ORIGINS = True  # Quick start for testing; lock to your Vercel URL once live
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
-    'django.contrib.auth',
-    'django.contrib.contenttypes',
-    'django.contrib.sessions',
-    'django.contrib.messages',
-    'django.contrib.staticfiles',
-    'corsheaders',
-    'rest_framework',
-    'workflow',
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "rest_framework",
+    "rest_framework.authtoken",
+    "corsheaders",
+    "workflow",
 ]
 
 MIDDLEWARE = [
@@ -82,13 +83,7 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-INSTALLED_APPS = [
-    # ... keep existing apps ...
-    "rest_framework",
-    "rest_framework.authtoken",
-    "corsheaders",
-    "workflow",
-]
+
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": [
