@@ -51,8 +51,7 @@ def logout_view(request):
 class ClientViewSet(viewsets.ModelViewSet):
     queryset = Client.objects.all().order_by("name")
     serializer_class = ClientSerializer
-    permission_classes = [IsOwnerOrReadOnly]
-
+    permission_classes = [permissions.IsAuthenticated]
 
 class TeamMemberViewSet(viewsets.ModelViewSet):
     queryset = TeamMember.objects.select_related("user").all().order_by("-role", "name")
