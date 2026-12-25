@@ -1,15 +1,21 @@
 from rest_framework import serializers
+from django.contrib.auth.models import User
 from .models import Client, TeamMember, VideoDeliverable
+
 
 class ClientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Client
         fields = "__all__"
 
+
 class TeamMemberSerializer(serializers.ModelSerializer):
+    username = serializers.CharField(source="user.username", read_only=True)
+
     class Meta:
         model = TeamMember
-        fields = "__all__"
+        fields = ["id", "name", "role", "username"]
+
 
 class VideoDeliverableSerializer(serializers.ModelSerializer):
     client_name = serializers.ReadOnlyField(source="client.name")
