@@ -6,7 +6,9 @@ SECRET_KEY = 'django-insecure-gn6dc6nt=ss)d(qd-b1@xlbnd&6fwfn@0=&i2(x-*8!z7ki*0v
 
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]  # Replace with your exact Render domain later
+
+CORS_ALLOW_ALL_ORIGINS = True  # Quick start for testing; lock to your Vercel URL once live
 
 INSTALLED_APPS = [
     'django.contrib.admin',
