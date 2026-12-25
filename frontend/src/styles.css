@@ -1,16 +1,201 @@
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
-body { background: #0f172a; color: #f8fafc; padding: 32px; }
-.wrap { max-width: 1120px; margin: 0 auto; }
-.top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
-.card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }
-.card span { color: #94a3b8; font-size: 13px; }
-.card strong { display: block; font-size: 26px; color: #38bdf8; margin-top: 4px; }
-.form-row { display: flex; gap: 10px; flex-wrap: wrap; background: #1e293b; padding: 16px; border-radius: 12px; margin-bottom: 22px; }
-input, select, button { background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 10px 12px; font-size: 14px; }
-input[type="text"] { flex: 1; min-width: 220px; }
-button { background: #38bdf8; color: #0f172a; font-weight: 600; border: none; cursor: pointer; }
-.danger { background: #ef4444; color: #fff; padding: 6px 12px; }
-table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; }
-th, td { padding: 14px 16px; border-bottom: 1px solid #334155; text-align: left; }
-th { background: #0b1220; color: #94a3b8; font-size: 13px; }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 28px 20px;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.top h1 {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.top span {
+  color: #94a3b8;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.card span {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.card strong {
+  display: block;
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  color: #38bdf8;
+  margin-top: 4px;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+input,
+select,
+button {
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  min-height: 42px;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+}
+
+select {
+  min-width: 150px;
+}
+
+button {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.danger {
+  background: #ef4444;
+  color: #fff;
+  padding: 6px 12px;
+  min-height: 36px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #334155;
+  text-align: left;
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+th {
+  background: #0b1220;
+  color: #94a3b8;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  body {
+    padding: 20px 14px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .form-row {
+    padding: 14px;
+  }
+
+  input[type="text"],
+  input[type="date"],
+  select,
+  .form-row button {
+    flex: 1 1 100%;
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  body {
+    padding: 14px 10px;
+  }
+
+  .top {
+    margin-bottom: 16px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  th,
+  td {
+    padding: 12px;
+    font-size: 13px;
+  }
+}

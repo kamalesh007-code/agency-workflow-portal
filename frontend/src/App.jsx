@@ -134,40 +134,41 @@ export default function App() {
         <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
         <button type="submit">+ Add Video</button>
       </form>
-
-      <table>
-        <thead>
-          <tr>
-            <th>Client</th>
-            <th>Deliverable</th>
-            <th>Due Date</th>
-            <th>Status</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {videos.map((v) => (
-            <tr key={v.id}>
-              <td>
-                <strong>{v.client_name}</strong>
-                <div style={{ color: "#94a3b8", fontSize: 12 }}>{v.client_niche}</div>
-              </td>
-              <td>{v.title}</td>
-              <td>{v.due_date || "TBD"}</td>
-              <td>
-                <select value={v.status} onChange={(e) => handleStatus(v.id, e.target.value)}>
-                  {STATUSES.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </td>
-              <td>
-                <button className="danger" onClick={() => handleDelete(v.id)}>Delete</button>
-              </td>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Deliverable</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Action</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {videos.map((v) => (
+              <tr key={v.id}>
+                <td>
+                  <strong>{v.client_name}</strong>
+                  <div style={{ color: "#94a3b8", fontSize: 12 }}>{v.client_niche}</div>
+                </td>
+                <td>{v.title}</td>
+                <td>{v.due_date || "TBD"}</td>
+                <td>
+                  <select value={v.status} onChange={(e) => handleStatus(v.id, e.target.value)}>
+                    {STATUSES.map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                </td>
+                <td>
+                  <button className="danger" onClick={() => handleDelete(v.id)}>Delete</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
