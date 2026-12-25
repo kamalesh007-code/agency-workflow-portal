@@ -66,7 +66,10 @@ export default function App() {
       setClients(cData);
       setTeam(tData);
       setVideos(vData);
-      if (!clientId && cData.length) setClientId(String(cData[0].id));
+      setClientId((prev) => {
+        if (prev && cData.some((c) => String(c.id) === String(prev))) return prev;
+        return cData.length ? String(cData[0].id) : "";
+      });
     } catch (err) {
       setError(`Could not load data: ${err.message}`);
     }
@@ -131,7 +134,17 @@ export default function App() {
   }
 
   async function handleRemoveMember(id) {
-    await fetch(`${API}/team/${id}/`, { method: "DELETE", headers: authHeaders() });
+    setError("");
+    const res = await fetch(`${API}/team/${id}/`, {
+      method: "DELETE",
+      headers: authHeaders(),
+    });
+    if (!res.ok) {
+      setError(`Failed to remove member (${res.status}).`);
+      return;
+    }
+    if (String(assignedTo) === String(id)) setAssignedTo("");
+    if (String(filterMember) === String(id)) setFilterMember("all");
     loadData();
   }
 
@@ -154,6 +167,23 @@ export default function App() {
     setNewClientName("");
     setNewClientNiche("");
     setClientId(String(created.id));
+    loadData();
+  }
+
+  async function handleDeleteClient(id, name) {
+    if (!window.confirm(`Delete "${name}" and all its videos?`)) return;
+    setError("");
+    const res = await fetch(`${API}/clients/${id}/`, {
+      method: "DELETE",
+      headers: authHeaders(),
+    });
+    if (!res.ok) {
+      setError(`Failed to delete client (${res.status}).`);
+      return;
+    }
+    if (String(clientId) === String(id)) {
+      setClientId("");
+    }
     loadData();
   }
 
@@ -338,6 +368,36 @@ export default function App() {
             />
             <button type="submit">+ Add Client</button>
           </form>
+
+          {clients.length > 0 && (
+            <div className="table-wrap" style={{ marginBottom: 18 }}>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Client</th>
+                    <th>Niche</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {clients.map((c) => (
+                    <tr key={c.id}>
+                      <td>{c.name}</td>
+                      <td>{c.niche}</td>
+                      <td>
+                        <button
+                          className="danger"
+                          onClick={() => handleDeleteClient(c.id, c.name)}
+                        >
+                          Remove
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           <form className="form-row" onSubmit={handleAddVideo}>
             <select value={clientId} onChange={(e) => setClientId(e.target.value)} required>
