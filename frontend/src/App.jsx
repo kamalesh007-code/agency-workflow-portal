@@ -10,6 +10,8 @@ export default function App() {
   const [clientId, setClientId] = useState("");
   const [title, setTitle] = useState("");
   const [dueDate, setDueDate] = useState("");
+  const [newClientName, setNewClientName] = useState("");
+  const [newClientNiche, setNewClientNiche] = useState("");
 
   async function loadData() {
     const [cRes, vRes] = await Promise.all([
@@ -26,6 +28,24 @@ export default function App() {
   useEffect(() => {
     loadData();
   }, []);
+
+  async function handleAddClient(e) {
+    e.preventDefault();
+    if (!newClientName.trim()) return;
+    const res = await fetch(`${API}/clients/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: newClientName.trim(),
+        niche: newClientNiche.trim() || "General",
+      }),
+    });
+    const created = await res.json();
+    setNewClientName("");
+    setNewClientNiche("");
+    setClientId(String(created.id));
+    loadData();
+  }
 
   async function handleAdd(e) {
     e.preventDefault();
@@ -75,13 +95,34 @@ export default function App() {
         ))}
       </div>
 
+      <form className="form-row" onSubmit={handleAddClient}>
+        <input
+          type="text"
+          placeholder="New client name (e.g., Apex Motors)"
+          value={newClientName}
+          onChange={(e) => setNewClientName(e.target.value)}
+          required
+        />
+        <input
+          type="text"
+          placeholder="Niche (e.g., Used Car Sales)"
+          value={newClientNiche}
+          onChange={(e) => setNewClientNiche(e.target.value)}
+        />
+        <button type="submit">+ Add Client</button>
+      </form>
+
       <form className="form-row" onSubmit={handleAdd}>
         <select value={clientId} onChange={(e) => setClientId(e.target.value)} required>
-          {clients.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name} ({c.niche})
-            </option>
-          ))}
+          {clients.length === 0 ? (
+            <option value="">Add a client first...</option>
+          ) : (
+            clients.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name} ({c.niche})
+              </option>
+            ))
+          )}
         </select>
         <input
           type="text"
