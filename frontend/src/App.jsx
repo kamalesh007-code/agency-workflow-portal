@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./styles.css";
 
-const API = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000/api";
+const API = "https://agency-workflow-portal.onrender.com/api";
 const STATUSES = ["Scripted", "Shot", "Edited", "Posted"];
 
 export default function App() {
