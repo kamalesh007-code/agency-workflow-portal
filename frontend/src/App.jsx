@@ -351,85 +351,87 @@ export default function App() {
               </table>
             </div>
           )}
-
-          <form className="form-row" onSubmit={handleAddClient}>
-            <input
-              type="text"
-              placeholder="New client name"
-              value={newClientName}
-              onChange={(e) => setNewClientName(e.target.value)}
-              required
-            />
-            <input
-              type="text"
-              placeholder="Niche"
-              value={newClientNiche}
-              onChange={(e) => setNewClientNiche(e.target.value)}
-            />
-            <button type="submit">+ Add Client</button>
-          </form>
-
-          {clients.length > 0 && (
-            <div className="table-wrap" style={{ marginBottom: 18 }}>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Client</th>
-                    <th>Niche</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {clients.map((c) => (
-                    <tr key={c.id}>
-                      <td>{c.name}</td>
-                      <td>{c.niche}</td>
-                      <td>
-                        <button
-                          className="danger"
-                          onClick={() => handleDeleteClient(c.id, c.name)}
-                        >
-                          Remove
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
-
-          <form className="form-row" onSubmit={handleAddVideo}>
-            <select value={clientId} onChange={(e) => setClientId(e.target.value)} required>
-              {clients.length === 0 ? (
-                <option value="">Add a client first...</option>
-              ) : (
-                clients.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name} ({c.niche})
-                  </option>
-                ))
-              )}
-            </select>
-            <input
-              type="text"
-              placeholder="Video title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              required
-            />
-            <select value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>
-              <option value="">Unassigned</option>
-              {team.map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
-              ))}
-            </select>
-            <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
-            <button type="submit">+ Add Video</button>
-          </form>
         </>
+      )}
+
+      <form className="form-row" onSubmit={handleAddClient}>
+        <input
+          type="text"
+          placeholder="New client name"
+          value={newClientName}
+          onChange={(e) => setNewClientName(e.target.value)}
+          required
+        />
+        <input
+          type="text"
+          placeholder="Niche"
+          value={newClientNiche}
+          onChange={(e) => setNewClientNiche(e.target.value)}
+        />
+        <button type="submit">+ Add Client</button>
+      </form>
+
+      {clients.length > 0 && (
+        <div className="table-wrap" style={{ marginBottom: 18 }}>
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Niche</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {clients.map((c) => (
+                <tr key={c.id}>
+                  <td>{c.name}</td>
+                  <td>{c.niche}</td>
+                  <td>
+                    <button
+                      className="danger"
+                      onClick={() => handleDeleteClient(c.id, c.name)}
+                    >
+                      Remove
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {isOwner && (
+        <form className="form-row" onSubmit={handleAddVideo}>
+          <select value={clientId} onChange={(e) => setClientId(e.target.value)} required>
+            {clients.length === 0 ? (
+              <option value="">Add a client first...</option>
+            ) : (
+              clients.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name} ({c.niche})
+                </option>
+              ))
+            )}
+          </select>
+          <input
+            type="text"
+            placeholder="Video title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            required
+          />
+          <select value={assignedTo} onChange={(e) => setAssignedTo(e.target.value)}>
+            <option value="">Unassigned</option>
+            {team.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name}
+              </option>
+            ))}
+          </select>
+          <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+          <button type="submit">+ Add Video</button>
+        </form>
       )}
 
       <div className="form-row" style={{ justifyContent: "space-between", alignItems: "center" }}>
